@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { occurrencesOn } from "@/lib/planner";
 import * as React from "react";
 import type { Habit, Goal, MorningRitual, PlannerData } from "@/lib/types";
 import { HabitTrackerMatrix } from "./HabitTrackerMatrix";
@@ -66,6 +68,9 @@ export function DashboardInteractive({
         </div>
       </div>
 
+      {today && occurrencesOn(initialPlanner.events, new Set(initialPlanner.completions), today)
+        .filter(o => o.workoutId && !o.completed && !initialPlanner.calendars.find(c => c.id === o.calendarId)?.hidden)
+        .map(o => <Link key={o.id} className="block rounded-2xl border border-violet-400/20 bg-violet-500/10 p-4 text-violet-200" href="/entrenamiento">Entrenamiento de hoy · {o.startTime} {o.title} →</Link>)}
       {/* Fila 1: planificador (más ancho), Pomodoro y prioridades del día */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* Planificador Inteligente: Widget principal y más ancho (7 de 12 columnas) */}

@@ -22,6 +22,7 @@ type DbError = { message: string; code?: string };
 function revalidatePlanner() {
   revalidatePath("/dashboard");
   revalidatePath("/planificador");
+  revalidatePath("/entrenamiento");
 }
 
 /** Igual que dbFail, pero avisa si falta correr la migración del calendario. */
@@ -112,7 +113,7 @@ export async function addEventAction(input: EventInput): Promise<ActionResult<Pl
 
   const { data, error } = await session.supabase
     .from("calendar_events")
-    .insert({ user_id: session.user.id, calendar_id: calendar.id, status: "pending", ...eventFields(parsed.data) })
+    .insert({ user_id: session.user.id, calendar_id: calendar.id, status: "pending", ...(parsed.data.workoutId ? { workout_id: parsed.data.workoutId } : {}), ...eventFields(parsed.data) })
     .select("*")
     .single();
   if (error) return writeFail("crear el evento", error);

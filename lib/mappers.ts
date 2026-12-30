@@ -104,6 +104,7 @@ export function mapEvent(row: Tables<"calendar_events">): PlannerEvent {
   return {
     id: row.id,
     calendarId: row.calendar_id,
+    workoutId: row.workout_id ?? undefined,
     title: row.title,
     description: row.description ?? undefined,
     kind: legacy ? (startTime && endTime ? "event" : "task") : row.kind === "event" ? "event" : "task",

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, CheckSquare, Calendar, Target, Timer, LifeBuoy } from "lucide-react";
+import { Dumbbell, LayoutDashboard, CheckSquare, Calendar, Target, Timer, LifeBuoy } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export const NAV_ITEMS = [
@@ -20,6 +20,9 @@ export const NAV_ITEMS = [
     label: "Planificador",
     href: "/planificador",
     icon: Calendar,
+  },
+  {
+    label: "Entrenamiento", href: "/entrenamiento", icon: Dumbbell,
   },
   {
     label: "Objetivos",

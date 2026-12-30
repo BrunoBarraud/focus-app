@@ -6,6 +6,7 @@ import type { PlannerEvent } from "./types";
 export function eventToInput(event: PlannerEvent): EventInput {
   return {
     calendarId: event.calendarId,
+    workoutId: event.workoutId,
     title: event.title,
     description: event.description,
     kind: event.kind,
@@ -31,6 +32,7 @@ export function inputToEvent(input: EventInput, id: string, fallbackCalendarId: 
   return {
     id,
     calendarId: input.calendarId ?? fallbackCalendarId,
+    workoutId: input.workoutId,
     title: input.title.trim(),
     description: input.description || undefined,
     kind: input.kind,

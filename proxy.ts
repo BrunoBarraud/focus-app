@@ -6,6 +6,7 @@ import type { Database } from "@/lib/database.types";
 const PROTECTED_ROUTES = [
   "/dashboard",
   "/habitos",
+  "/entrenamiento",
   "/planificador",
   "/objetivos",
   "/enfoque",

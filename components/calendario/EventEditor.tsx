@@ -194,6 +194,7 @@ export function EventEditor({ initial, isNew, calendars, onClose, onSave, onDele
       className="max-w-2xl max-h-[92vh] overflow-y-auto"
     >
       <form onSubmit={handleSubmit} className="space-y-5">
+        {initial.workoutId && <a className="text-violet-300" href={`/entrenamiento?rutina=${initial.workoutId}`}>Abrir entrenamiento →</a>}
         {/* Tipo + título */}
         <div className="space-y-3">
           <div className="flex flex-wrap gap-1.5">

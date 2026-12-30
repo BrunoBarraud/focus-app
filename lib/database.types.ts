@@ -14,10 +14,17 @@ export type Database = {
   }
   public: {
     Tables: {
+      workouts: {
+        Row: { id: string; user_id: string; data: Json; created_at: string }
+        Insert: { id: string; user_id: string; data: Json; created_at?: string }
+        Update: { data?: Json }
+        Relationships: []
+      }
       calendar_events: {
         Row: {
           all_day: boolean
           calendar_id: string
+          workout_id?: string | null
           end_date: string | null
           kind: string
           location: string | null
@@ -45,6 +52,7 @@ export type Database = {
         Insert: {
           all_day?: boolean
           calendar_id: string
+          workout_id?: string | null
           end_date?: string | null
           kind?: string
           location?: string | null
@@ -72,6 +80,7 @@ export type Database = {
         Update: {
           all_day?: boolean
           calendar_id?: string
+          workout_id?: string | null
           end_date?: string | null
           kind?: string
           location?: string | null

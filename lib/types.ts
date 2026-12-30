@@ -84,6 +84,7 @@ export interface Recurrence {
  * El completado es por ocurrencia (ver `completions`).
  */
 export interface PlannerEvent {
+  workoutId?: string;
   id: string;
   calendarId: string;
   title: string;

@@ -55,6 +55,7 @@ export const recurrenceInput = z
 export const eventInput = z
   .object({
     calendarId: uuid.optional(),
+    workoutId: uuid.optional(),
     title: title(200),
     description: optionalText(2000),
     kind: z.enum(["task", "event"]),

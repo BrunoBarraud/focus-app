@@ -62,3 +62,11 @@ where email = 'persona@ejemplo.com';
 ```
 
 El usuario tiene que cerrar sesión y volver a entrar para que su token incluya el rol.
+
+## Entrenamiento
+
+Antes de desplegar, aplicá `supabase/migrations/20261119120000_entrenamiento.sql` después de las migraciones anteriores. Requiere Supabase Auth. La política RLS separa los registros por usuario y la clave compuesta impide asociar eventos a rutinas ajenas.
+
+En **Entrenamiento → Rutinas** creá una rutina o editá la plantilla de tren superior. Los bloques se repiten por vueltas. Usá «Por serie» para variar cargas y objetivos. El orden de rotación es opcional (0 excluye). En **Planificación** elegí fecha, horario opcional y repetición. Al agendar por primera vez se crea o reutiliza el calendario Gimnasio. Los cambios de horario y las bajas se realizan en Planificador. La edición de una recurrencia afecta a la serie completa.
+
+Las sesiones en curso se guardan en el almacenamiento local del navegador por cuenta. Para finalizar hace falta conexión. Historial y progreso utilizan las series marcadas de la copia guardada al finalizar. El progreso agrupa por nombre de ejercicio. Borrar la rutina exige quitar antes los eventos vinculados y conserva las sesiones anteriores.
