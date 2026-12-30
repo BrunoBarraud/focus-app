@@ -245,7 +245,7 @@ export function Editor({
         </div>
       </div>
       {r.blocks.map((b, i) => (
-        <section {...sortable(-1, i)} className="panel" key={i}>
+        <section key={i} {...sortable(-1, i)} className="panel">
           <div className="row">
             <label>
               {b.kind === "Nota" ? "Nota" : "Bloque · " + b.kind}
@@ -278,9 +278,9 @@ export function Editor({
           </div>
           {b.items.map((e, j) => (
             <div
+              key={j}
               {...sortable(i, j)}
               className="space-y-3 border-t border-white/10 pt-4"
-              key={j}
             >
               <div className="row">
                 <input
